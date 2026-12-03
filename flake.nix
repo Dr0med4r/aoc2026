@@ -25,7 +25,7 @@
           inherit system overlays;
         };
         rustToolchain = pkgs.pkgsBuildHost.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
-        nativeBuildInputs = with pkgs; [fontconfig cmake rustToolchain pkg-config];
+        nativeBuildInputs = with pkgs; [fontconfig cmake rustToolchain pkg-config flamegraph perf];
       in
         with pkgs; {
           devShells.default = mkShell {
