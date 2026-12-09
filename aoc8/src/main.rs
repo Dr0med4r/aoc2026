@@ -29,7 +29,6 @@ fn part1(input: &str) {
         .unwrap();
     let mut count = 1;
     while seed.len() < pw_start + pw_length {
-        println!("{seed}");
         extend_seed(&mut seed, count);
         count += 1;
     }
@@ -37,17 +36,19 @@ fn part1(input: &str) {
 }
 
 fn get_prev_index(index: f64, len: f64) -> f64 {
-    let mut value = 1.0 / 2.0 * ((8.0 * index + 1.0).sqrt() - 1.0);
-    value = value.ceil();
+    // if you only look at the part after the seed
+    // the value at seed[(pos +1) * pos / 2] is the same as seed[pos]
+    // all other values work like seed[(pos +1) * pos / 2 - offset] == seed[pos + offset]
+    // this is the this that formula solved for pos
+    let mut pos = 1.0 / 2.0 * ((8.0 * index + 1.0).sqrt() - 1.0);
+    pos = pos.ceil();
 
-    let cycle_end = (value + 1.0) * value / 2.0;
+    let cycle_end = (pos + 1.0) * pos / 2.0;
 
     let offset = cycle_end - index;
 
-    let pos = value + offset - len;
-    println!("index: {index}");
-    println!("{cycle_end}: {value} + {offset} - {len} = {pos}");
-    pos
+    // subtract len because the seed itself is not used in the calculation
+    pos + offset - len
 }
 
 fn get_at_index(seed: &str, index: u64) -> char {
@@ -56,9 +57,7 @@ fn get_at_index(seed: &str, index: u64) -> char {
     loop {
         let pos = get_prev_index(index as f64, len as f64);
         if pos <= 0.1 {
-            println!("pos1: {pos}");
             index = (pos + len as f64) as u64 - 1;
-            println!("index: {index}");
             break;
         }
         index = pos as u64;
