@@ -1,13 +1,9 @@
-use std::{
-    collections::{HashMap, HashSet},
-    fmt::Display,
-    fs::read_to_string,
-};
+use std::{collections::HashSet, fmt::Display, fs::read_to_string};
 
 use array2d::Array2D;
 
 fn main() {
-    let input = read_to_string("input").unwrap();
+    let input = read_to_string("input5").unwrap();
     part1(&input);
     part2(&input);
 }
@@ -269,5 +265,13 @@ fn print_map(map: &Array2D<Tile>) {
 }
 
 fn part2(input: &str) {
+    let mut map = generate_connections(input);
+    fill_connections(&mut map);
+    print_map(&map);
+    let cost = get_cost(&map);
+    println!("{cost}");
+}
+
+fn fill_connections(map: &mut Array2D<Tile>) {
     todo!()
 }
